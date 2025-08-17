@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alert Banner</title>
+  <style>
+    .alert-banner {
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16, 127, 201, 0.199);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #e00f0f;
+      padding: 16px 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(105, 26, 151, 0.616);
+      font-size: 16px;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+     .alert-banner.show {
+      opacity: 1;
+      /* pointer-events: auto;
+      transform: translateX(-50%) translateY(0); */
+    } 
+  </style>
+</head>
+<body>
+
+  <div class="alert-banner" id="alertBanner">
+    ✅ Download complete!
+  </div>
+
+</body>
+<script>
+  let alertbnr =document.getElementById("alertBanner");
+  alertbnr.classList.add('show');
+  setTimeout(() => {
+    alertbnr.classList.remove('show');
+  },1000);
+</script>
+</html>

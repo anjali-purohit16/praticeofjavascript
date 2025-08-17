@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glassmorphism Download UI</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #4457c7, #8f196879);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glass-box {
+      background: rgba(11, 57, 94, 0.199);
+      box-shadow: 0 4px 30px rgba(119, 6, 76, 0.493);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 30px 40px;
+      width: 300px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .glass-box h3 {
+      font-weight: 400;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .progress-container {
+      background-color: rgba(255, 255, 255, 0.1);
+      height: 12px;
+      width: 100%;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%; /* Simulated progress */
+      background: linear-gradient(to right, #59b2db, #d323a7);
+      border-radius: inherit;
+      /* transition: width 0.2s ease; */
+    }
+
+    .percent-text {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-box">
+    <h3>Downloading...</h3>
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+    </div>
+    <div class="percent-text">0</div>
+  </div>
+</body>
+
+<script>
+  let count =0;
+  let sec =5;
+  let progess =document.querySelector(".progress-bar");
+  let progesstext=document.querySelector(".percent-text");
+  let st=setInterval(()=>{
+   if(count<=100) 
+   { 
+    progess.style.width=`${count}%`;
+    progesstext.textContent=`${count}%`;
+    count++;
+   }
+   else{
+    document.querySelector("h3").textContent="Downloaded!";
+    clearInterval(st);
+   }
+  },(sec*1000)/100);
+</script>
+</html>

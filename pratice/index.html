@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Href Difference Example</title>
+</head>
+<body>
+
+  <a id="myLink" href="#">Click Me</a>
+
+  <br><br>
+
+  <button onclick="useSetAttribute()">Set href using setAttribute</button>
+  <button onclick="useProperty()">Set href using property (a.href)</button>
+  <p id="output"></p>
+
+  <script>
+    const a = document.getElementById("myLink");
+    const output = document.getElementById("output");
+
+    function useSetAttribute() {
+      a.setAttribute("href", "https://google.com");
+      output.innerText = `
+        setAttribute done:
+        a.getAttribute("href") = ${a.getAttribute("href")}
+        a.href = ${a.href}
+      `;
+    }
+
+    function useProperty() {
+      a.href = "https://leetcode.com";
+      output.innerText = `
+        property set:
+        a.getAttribute("href") = ${a.getAttribute("href")}
+        a.href = ${a.href}
+      `;
+    }
+  </script>
+
+</body>
+</html>

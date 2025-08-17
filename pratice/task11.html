@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glassmorphism Download Simulation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(120deg, #4e54c8, #8f94fb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glass-card {
+      width: 320px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      color: white;
+      text-align: center;
+    }
+
+    .glass-card h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .progress-container {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 20px;
+      margin-bottom: 15px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00dbde, #fc00ff);
+      transition: width 0.2s ease;
+    }
+
+    .percentage {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .download-btn {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .download-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-card">
+    <h2>Download File</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+    <div class="percentage" id="percent">0%</div>
+    <button class="download-btn" onclick="startDownload()">Start Download</button>
+  </div>
+
+  <script>
+    function startDownload() {
+      let progress = 0;
+      let bar = document.getElementById('bar');
+      let percent = document.getElementById('percent');
+
+      let interval = setInterval(() => {
+        if (progress >= 100) {
+          clearInterval(interval);
+          percent.innerText = "Download Complete!";
+        } else {
+          progress += 1;
+          bar.style.width = progress + "%";
+          percent.innerText = progress + "%";
+        }
+      }, 50); // Adjust speed
+    }
+  </script>
+
+</body>
+</html>

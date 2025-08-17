@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+  }
+  body ,html {
+    width:100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;    
+    background-color: black;
+  }
+  .a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:rgb(115, 115, 194);
+    width: 400px;
+    height: 400px;
+  }
+   .b{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:rgb(175, 90, 150);
+    width: 300px;
+    height: 300px;
+  }
+   .c{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:rgb(71, 138, 158);
+    width: 200px;
+    height: 200px;
+  }
+  button{
+    padding: 20px;
+    font-family: cursive;
+    font-weight: 600;
+    font-size: larger;
+    background-color: rgb(11, 99, 105);
+    color: aliceblue;
+    border: none;
+    border-radius: 10px;
+  }
+
+</style>
+<body>
+  <div class="a">
+    <div class="b">
+      <div class="c">
+        <button>click me</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    let btn=document.querySelector("button");
+    let a =document.querySelector(".a");
+    let b =document.querySelector(".b");
+    let c =document.querySelector(".c");
+   
+    //eventflow- 1)event-capturing (outer-inner),  2)  event-bubbling(inner-outer) 
+    //event-capturing:- event flow is from outer element to inner element it runs all the event-listener.
+    //it is phase first ,but it is off BY DEFAULT ,to active the event-capturing use (,true) after the function close.
+    
+   //event bubbling-from inner class to outer class it runs all eventlisteners also known as event-public
+    // it is phase 2 ,by default is on
+   
+   
+    //PHASE1 EVENT_CAPTURING
+  // btn.addEventListener("click",function(){
+  //   console.log("button clicked");
+  // },true) //here we used event-capturing....
+  // c.addEventListener("click",function(){
+  //   console.log(" c button clicked");
+  // },true)
+  // b.addEventListener("click",function(){
+  //   console.log(" b button clicked");
+  // })
+  // a.addEventListener("click",function(){
+  //   console.log(" a button clicked");
+  // },true)
+  //output will be a->c->btn->b
+
+
+
+
+
+ //PHASE_2 event-bubbling
+ btn.addEventListener("click",function(){
+    console.log("button clicked");
+  })
+  c.addEventListener("click",function(){
+    console.log(" c button clicked");
+  })
+  b.addEventListener("click",function(){
+    console.log(" b button clicked");
+  })
+  a.addEventListener("click",function(){
+    console.log(" a button clicked");
+  })
+ //output:- btn->c->b->a
+
+  </script>
+</body>
+</html>

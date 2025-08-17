@@ -1,0 +1,85 @@
+//form validation
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  /* body ,html{
+    background-color: black;
+
+  } */
+ small{
+  color: red;
+  font-size: 14px;
+
+ }
+ #hide{
+  display: none;
+ }
+</style>
+<body>
+<form>
+  <input type="text" id="name" placeholder="your name">
+  <!-- <input pattern="[a-zA-Z]{2,8}" required  type="text" id="name" placeholder="your name">
+   <input required minlength="3" maxlength="10" type="text" id="name" placeholder="your name"> -->
+  
+  
+   <!-- <input required minlength="3" maxlength="10" type="text" id="name" placeholder="your name">
+   inline validation rarely use hota hai.
+   we can bypass(edit)  the inline validation by using javascript.
+   we can use javascript to validate the form.
+  
+  //pattern validation
+  <input pattern="[a-zA-Z]{3,8}" required  type="text" id="name" placeholder="your name">
+    //pattern validation is used to validate the input using regular expression. -->
+    
+  
+    <div id="hide">
+    <br/>
+    <small>your name should be greater than 2 characters</small>
+  
+  </div>
+  <br/><br/>
+  <input type="email" placeholder="email"><br/><br/>
+  <input type="password" placeholder="password"><br/><br/>
+  <select>
+    <option value="male">male</option>
+    <option value="male">female</option>
+    <option value="male">others</option>
+  </select>
+  <br/><br/>
+  <textarea placeholder="Tell us about you..."></textarea><br/><br/>
+  <input type="submit" placeholder="submit"><br/><br/>
+</form>
+
+
+  <script>
+   let nme=document.querySelector("#name");
+   let form =document.querySelector("form");
+     
+//  form.addEventListener("submit",function(info){
+//     info.preventDefault();//prevent the form from submission.
+//     if(nme.value.length<=2){
+//      document.querySelector('#hide').style.display ="initial";
+//     }
+//     else{
+//       document.querySelector('#hide').style.display ="none";
+//     }
+//    })
+
+//regex validation:- patterns code we can search for a specific pattern in the input field.
+
+form.addEventListener("submit",function(info){
+  info.preventDefault(); //prevent the form from submission.
+ const regex= /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; 
+ 
+ let ans=regex.test("anjali@gmail.com");
+ console.log(ans);
+})
+  </script>
+</body>
+ 

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme toggle</title>
+  <style>
+    :root{
+      --bg-light:#fff;
+      --text-dark:#111;
+
+      --bg-dark:#111;
+      --text-light:#fff;
+    }
+    body.light{
+      background-color: var(--bg-light);
+      color:var(--text-dark);
+    }
+    
+    body.dark{
+      background-color: var(--bg-dark);
+      color:var(--text-light);
+    }
+
+   body{
+    margin: 0;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    transition:background-color 0.3s ease,color 0.3s ease;
+   }
+
+   .container{
+    height:100vh;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* color: #111; */
+   }
+   button{
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor:pointer;
+    border: none;
+    border-radius: 6px;
+    background-color:#9b0a0a;
+    color:#fff;
+   }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>THEME PREFERENCE</h1>
+    <button id="toggleTheme">Toggle Theme</button>
+  </div>
+
+
+  <script>
+  let btn =document.querySelector("button");
+  function setDarkorLight(){
+    if(window.matchMedia('(prefers-color-scheme: dark)').matches){
+    document.body.classList.add("dark");
+    document.body.classList.remove("light");
+   }
+   else{
+    document.body.classList.add("light");
+    document.body.classList.remove("dark");
+   }
+  }
+ 
+  
+  if(localStorage.getItem("theme")){
+  document.body.classList.add(localStorage.getItem("theme"));
+}
+else{
+  setDarkorLight();
+}
+
+ window
+  .matchMedia("(prefers-color-scheme:dark)")
+  .addEventListener("change",function(){
+    if(!localStorage.getItem("theme")){
+       setDarkorLight();
+    }
+  });
+  btn.addEventListener("click",function(){
+    if(document.body.classList.contains("dark")){
+      document.body.classList.remove("dark");
+      document.body.classList.add("light");
+      localStorage.setItem("theme","light");
+    }
+    else{
+      document.body.classList.remove("light");
+      document.body.classList.add("dark");
+      localStorage.setItem("theme","dark");
+    }
+  })
+
+
+
+  // window
+  // .matchMedia("(prefers-color-scheme:dark)")
+  // .addEventListener("change",function(){
+  //   if(!localStorage.getItem("theme")){
+  //      setDarkorLight();
+  //   }
+  // });
+  </script>
+</body>
+</html> 
